@@ -37,8 +37,14 @@ velocidad desada que se utilizan en el código conjunto de la batería y la pila
 necesario cambiarle el nombre eliminando "_mejorado" del nombre original si se ejecuta en MATLAB local por disponer más
 de 260 caracteres.
 
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" --> Contiene el modelo conjunto de la batería y la pila de 
+hidrógeno. Emplea las matrices de datos generadas con el modelo anterior para calcular los voltajes, corrientes y potencias
+entregadas por ambos sistemas, así como el SoC, el SoH de la batería y las temperaturas de ambos componentes.
 
-
-Nota: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB 2026.a, en caso de que
+Nota1: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB 2026.a, en caso de que
 no se disponga de la misma, los modelos de la librería de Simscape cambian y no se asegura su correcto funcionamiento. En
 caso de no disponer de la versión de MATLAB 2026.a, se aconseja ejecutarlo en MATLAB online.
+
+Nota 2: Los archivos .mat que se adjuntan son para la ejecución de los modelos. Se han empleado bloques "signal editor" de
+Simulink, por lo que resulta necesario guardar los archivos y cambiar la dirección de la carpeta en los bloques "signal 
+editor".
