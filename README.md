@@ -30,3 +30,15 @@ velocidad) tanto en condiciones nominales como degradadas.
 "prueba_helice_1_nuevo" --> Contiene el modelo de hélice de la librería de Simscape utilizado y configurado con los
 parámetros presentes en el script "helice_final_mas_despegue_nuevo_modif".
 
+"prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" --> Contiene el modelo conjunto de la hélice y el
+motor desarrollado. También contiene el cálculo de la densidad, de la altura, de la resistencia y de la velocidad. Con este
+se generan las gráficas de potencia demandada, de altitud de vuelo, de densidad de vuelo, de velocidad de vuelo y de 
+velocidad desada que se utilizan en el código conjunto de la batería y la pila de hidrógeno. A la hora de ejecutarlo es 
+necesario cambiarle el nombre eliminando "_mejorado" del nombre original si se ejecuta en MATLAB local por disponer más
+de 260 caracteres.
+
+
+
+Nota: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB 2026.a, en caso de que
+no se disponga de la misma, los modelos de la librería de Simscape cambian y no se asegura su correcto funcionamiento. En
+caso de no disponer de la versión de MATLAB 2026.a, se aconseja ejecutarlo en MATLAB online.
