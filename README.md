@@ -14,3 +14,19 @@ para la pila de hidrógeno y su área requerida. Además, contiene el alcance de
 
 "fuel_cell_simulink_prueba_nuevo_modif" --> Contiene los parámetros necesarios para la simulación de la pila de combustible
 en Simulink y para la realización de su control térmico.
+
+En lo que respecta a los archivos de Simulink con los modelos, cada archivo contiene lo siguiente:
+
+"bateria_v8_comprobacion_new_mod" --> Contiene el modelo de batería de la librería de Simscape configurado, así como el 
+modelo equivalente generado con bloques de Simulink para la comprobación del anterior.
+
+"motor_DC_prueba_nuevo" --> Contiene el modelo de motor elaborado con bloques de la librería de Simscape, así como el 
+modelo equivalente generado con bloques de Simulink para la comprobación del anterior.
+
+"pila_hidrogeno_vfinal_flujos_reac_edit_nuevo_modif" --> Contiene el modelo de la pila de hidrógeno desarrollado para
+las diferentes condiciones de operación por separado (despegue, ascenso inicial, ascenso final, recarga, crucero y máxima
+velocidad) tanto en condiciones nominales como degradadas.
+
+"prueba_helice_1_nuevo" --> Contiene el modelo de hélice de la librería de Simscape utilizado y configurado con los
+parámetros presentes en el script "helice_final_mas_despegue_nuevo_modif".
+
