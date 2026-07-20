@@ -1,4 +1,8 @@
-In this repository 5 MATLAB scrips, 6 Simulink models and some .mat archives are included. Regarding the MATLAB scripts:
+In this repository 5 MATLAB scrips, 6 Simulink models and some .mat archives are included. To execute the MATLAB
+scripts and Simulink models, the MATLAB/Simulink software is needed. This models have been created using the 
+MATLAB/Simulink 2026 a. version, therefore, to execute the Simulink models this version is required. Moreover, 
+Simscape and Stateflow libraries are required in order to execute the models.
+Regarding the MATLAB scripts:
 
 "helice_final_mas_despegue_nuevo_modif" --> It contains the propeller sizing and the engine parameters. Size: 53 kB
 
@@ -39,11 +43,8 @@ from the model's name because it has more than 260 characters. Size: 536 kB
 uses data arrays created with the previous model to estimate the voltages, currents and powers supplied by both systems. 
 Moreover, it computes the SoC of the battery and the temperature of both components. Size: 1.135 MB.
 
-Note 1: To execute the code it is necessary to use the MATLAB/Simulink 2026 a. version, along the Simscape library. In the case
-that this version is not used, the models from Simscape library might change.
-
-Note 2: The .mat archives attached are used to execute the models. "Signal editor" blocks have been used, so the Simulink models
-must be saved and the folder direction in the "Signal editor" blocks must be changed before executing the models. 
+Note 2: The .mat archives attached are used to execute some models. "Signal editor" blocks have been used, so the Simulink models
+must be saved and the folder direction in the "Signal editor" blocks must be changed before executing the models.
 
 En este repositorio existen 5 scripts de MATLAB, 6 modelos de Simulink y una serie de archivos.mat. En lo que se refiere a los scripts de MATLAB:
 
@@ -88,12 +89,22 @@ de 260 caracteres. Tamaño: 536 kB
 hidrógeno. Emplea las matrices de datos generadas con el modelo anterior para calcular los voltajes, corrientes y potencias
 entregadas por ambos sistemas, así como el SoC de la batería y las temperaturas de ambos componentes. Tamaño: 1.135 MB
 
-Nota 1: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB/Simulink 2026.a, junto con el paquete de librería de Simscape, en caso de que
-no se disponga de la misma, los modelos de la librería de Simscape cambian.
-
 Nota 2: Los archivos .mat que se adjuntan son para la ejecución de los modelos. Se han empleado bloques "signal editor" de
 Simulink, por lo que resulta necesario guardar los archivos y cambiar la dirección de la carpeta en los bloques "signal 
 editor".
+
+Run Instructions:
+The majority of scripts and models can be run by saving them in a desired directory and executing the MATLAB/Simulink software
+version R2026 a. However, in the "prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" and 
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" models "signal editor" blocks are used. Therefore, the following steps 
+must be followed in case of executing those models:
+
+1. Save the model and the .mat archives in the desired directory.
+2. Open the model desired.
+3. Change the directory from the "signal editor" blocks. Sometimes, in this new version, the "signal editor" block does not
+recognize the .mat archive and it does not let you open the "signal editor" block. In that case, erase the block and enter the
+Simulink library to insert a different "signal editor" block. This should let you to change the directory of the .mat archive
+4. Run the model with the play button
 
 In case of any doubt, contact the authors through the following emails:
 Para cualquier duda, contactar con los autores a través de los siguientes correos electrónicos:
