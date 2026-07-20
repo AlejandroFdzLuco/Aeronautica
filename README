@@ -1,4 +1,12 @@
-En este repositorio existen 5 scripts de MATLAB y 6 modelos de Simulink. En lo que se refiere a los scripts de MATLAB:
+In this repository 5 MATLAb scrips, 6 Simulink models and some .mat archives are included. Regarding the MATLAB scripts:
+
+
+
+
+
+
+
+En este repositorio existen 5 scripts de MATLAB, 6 modelos de Simulink y una serie de archivos.mat. En lo que se refiere a los scripts de MATLAB:
 
 "helice_final_mas_despegue_nuevo_modif" --> Contiene el dimensionado de la hélice y los parámetros del motor. Tamaño: 53 kB
 
