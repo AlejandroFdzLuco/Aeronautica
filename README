@@ -1,10 +1,49 @@
 In this repository 5 MATLAb scrips, 6 Simulink models and some .mat archives are included. Regarding the MATLAB scripts:
 
+"helice_final_mas_despegue_nuevo_modif" --> It contains the propeller sizing and the engine parameters. Size: 53 kB
 
+"curvas_fuel_cell_nuevo" --> It contains the fuel cell sizing with its nominal conditions. Size: 14 kB
 
+"parametros_init_simulacion_v5_nuevo_modif" --> It includes the parameters required to compute the fluxes, pressures 
+and other parameters of the fuel cell and the sizing of the heat exchangers and the fans. Moreover, it contains the 
+parameters needed for the battery and fuel cell Simulink models. Size: 90 kB
 
+"calculos_nuevo_modif" --> It contains the battery sizing, the calculations of the power density required for the
+fuel cell and the required area. Moreover, the aircraft's range is also computed. Size: 20 kB
 
+"fuel_cell_simulink_prueba_nuevo_modif" --> It includes the required parameters to simulate the fuel cell in Simulink
+and its thermal management. Size: 21 kB
 
+Regarding the Simulink archives containing the models, each one contains the following: 
+
+"bateria_v8_comprobacion_new_mod" --> Includes the configurated battery model from the Simscape library, as well as
+the equivalent model built using Simulink blocks to test the previous one. Size: 639 kB
+
+"motor_DC_prueba_nuevo" --> Contains the engine model built with blocks from Simscape library, as well as the 
+equivalent model built with Simulink blocks to test the previous one. Size: 322 kB
+
+"pila_hidrogeno_vfinal_flujos_reac_edit_nuevo_modif" --> It includes the fuel cell model developed for the different
+flight phases considered in nominal and degraded conditions (take-off, initial climb, end of climb, recharge, cruise 
+and max speed). Size: 1.51 MB
+
+"prueba_helice_1_nuevo" --> It includes the aerodynamic propeller model from Simscape library used and configurated
+with the parameters from the script "helice_final_mas_despegue_nuevo_modif". Size: 202 kB
+
+"prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" --> It contains the propeller and engine models
+developed. Moreover, it includes the density, height, resistance and velocity calculations. With this model, the graphs 
+of the demanded power, flight height, flight density, true airspeed and desired speed are generated, which are then used
+in the model that combines the fuel cell and the battery. To execute the model, it is necessary to remove the "_mejorado" term
+from the model's name because it has more than 260 characters. Size: 536 kB
+
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" --> It contains the model of the battery and fuel cell combined. It uses 
+data arrays created with the previous model to estimate the voltages, currents and powers supplied by both systems. Moreover, 
+it computes the SoC of the battery and the temperature of both componjents. Size: 1.135 MB.
+
+Note 1: To execute the code it is necessary to use the MATLAB/Simulink 2026 a. version, along the Simscape library. In the case
+that this version is not used, the models from Simscape library might change.
+
+Note 2: The .mat archives attached are used to execute the models. "Signal editor" blocks have been used, so the Simulink models
+must be saved and the folder direction in the "Signal editor" blocks must be changed before executing the models. 
 
 En este repositorio existen 5 scripts de MATLAB, 6 modelos de Simulink y una serie de archivos.mat. En lo que se refiere a los scripts de MATLAB:
 
@@ -13,9 +52,9 @@ En este repositorio existen 5 scripts de MATLAB, 6 modelos de Simulink y una ser
 "curvas_fuel_cell_nuevo" --> Contiene el dimensionado de la pila de hidrógeno con sus condiciones nominales. Tamaño: 14 kB
 
 "parametros_init_simulacion_v5_nuevo_modif" --> Contiene los parámetros para el calculo de los flujos, presiones, 
-agua restante y otros parametros de la pila de combustible. Contiene además parámetros de la batería y de la pila 
-de hidrógeno para las simulaciones de Simulink. Contiene el dimensionado del radiador y cálculo de los ventiladores
-de la pila. Tamaño: 90 kB
+y otros parametros de la pila de combustible. Contiene además parámetros de la batería y de la pila de hidrógeno 
+para las simulaciones de Simulink. Contiene el dimensionado del radiador y cálculo de los ventiladores de la pila. 
+Tamaño: 90 kB
 
 "calculos_nuevo_modif" --> Contiene el dimensionado de la bateria, el calculo de las densidades de potencia necesarias
 para la pila de hidrógeno y su área requerida. Además, contiene el alcance de la aeronave. Tamaño: 20 kB
@@ -49,13 +88,14 @@ de 260 caracteres. Tamaño: 536 kB
 hidrógeno. Emplea las matrices de datos generadas con el modelo anterior para calcular los voltajes, corrientes y potencias
 entregadas por ambos sistemas, así como el SoC, el SoH de la batería y las temperaturas de ambos componentes. Tamaño: 1.135 MB
 
-Nota1: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB/Simulink 2026.a, junto con el paquete de librería de Simscape, en caso de que
+Nota 1: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB/Simulink 2026.a, junto con el paquete de librería de Simscape, en caso de que
 no se disponga de la misma, los modelos de la librería de Simscape cambian.
 
 Nota 2: Los archivos .mat que se adjuntan son para la ejecución de los modelos. Se han empleado bloques "signal editor" de
 Simulink, por lo que resulta necesario guardar los archivos y cambiar la dirección de la carpeta en los bloques "signal 
 editor".
 
+In case of any doubt, contact the authors through the following emails:
 Para cualquier duda, contactar con los autores a través de los siguientes correos electrónicos:
 Alejandro Fernández de Luco Villarán: alejandrofdezdeluco@gmail.com
 Pablo Venegas Bosom: pablo.venegas@cta.aero
