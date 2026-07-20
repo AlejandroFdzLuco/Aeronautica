@@ -1,4 +1,4 @@
-In this repository 5 MATLAb scrips, 6 Simulink models and some .mat archives are included. Regarding the MATLAB scripts:
+In this repository 5 MATLAB scrips, 6 Simulink models and some .mat archives are included. Regarding the MATLAB scripts:
 
 "helice_final_mas_despegue_nuevo_modif" --> It contains the propeller sizing and the engine parameters. Size: 53 kB
 
@@ -12,9 +12,9 @@ parameters needed for the battery and fuel cell Simulink models. Size: 90 kB
 fuel cell and the required area. Moreover, the aircraft's range is also computed. Size: 20 kB
 
 "fuel_cell_simulink_prueba_nuevo_modif" --> It includes the required parameters to simulate the fuel cell in Simulink
-and its thermal management. Size: 21 kB
+and its thermal control. Size: 21 kB
 
-Regarding the Simulink archives containing the models, each one contains the following: 
+Regarding the Simulink archives containing the models, each one features the following: 
 
 "bateria_v8_comprobacion_new_mod" --> Includes the configurated battery model from the Simscape library, as well as
 the equivalent model built using Simulink blocks to test the previous one. Size: 639 kB
@@ -26,7 +26,7 @@ equivalent model built with Simulink blocks to test the previous one. Size: 322 
 flight phases considered in nominal and degraded conditions (take-off, initial climb, end of climb, recharge, cruise 
 and max speed). Size: 1.51 MB
 
-"prueba_helice_1_nuevo" --> It includes the aerodynamic propeller model from Simscape library used and configurated
+"prueba_helice_1_nuevo" --> It includes the aerodynamic propeller model from Simscape library, used and configurated
 with the parameters from the script "helice_final_mas_despegue_nuevo_modif". Size: 202 kB
 
 "prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" --> It contains the propeller and engine models
@@ -35,9 +35,9 @@ of the demanded power, flight height, flight density, true airspeed and desired 
 in the model that combines the fuel cell and the battery. To execute the model, it is necessary to remove the "_mejorado" term
 from the model's name because it has more than 260 characters. Size: 536 kB
 
-"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" --> It contains the model of the battery and fuel cell combined. It uses 
-data arrays created with the previous model to estimate the voltages, currents and powers supplied by both systems. Moreover, 
-it computes the SoC of the battery and the temperature of both componjents. Size: 1.135 MB.
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" --> It contains the model of the battery and the fuel cell combined. It 
+uses data arrays created with the previous model to estimate the voltages, currents and powers supplied by both systems. 
+Moreover, it computes the SoC of the battery and the temperature of both components. Size: 1.135 MB.
 
 Note 1: To execute the code it is necessary to use the MATLAB/Simulink 2026 a. version, along the Simscape library. In the case
 that this version is not used, the models from Simscape library might change.
@@ -86,7 +86,7 @@ de 260 caracteres. Tamaño: 536 kB
 
 "union_pila_y_bateria_simplificado7_nuevo3_simp_mod" --> Contiene el modelo conjunto de la batería y la pila de 
 hidrógeno. Emplea las matrices de datos generadas con el modelo anterior para calcular los voltajes, corrientes y potencias
-entregadas por ambos sistemas, así como el SoC, el SoH de la batería y las temperaturas de ambos componentes. Tamaño: 1.135 MB
+entregadas por ambos sistemas, así como el SoC de la batería y las temperaturas de ambos componentes. Tamaño: 1.135 MB
 
 Nota 1: para la ejecución y comprobación del código, resulta necesario disponer de la versión de MATLAB/Simulink 2026.a, junto con el paquete de librería de Simscape, en caso de que
 no se disponga de la misma, los modelos de la librería de Simscape cambian.
