@@ -1,4 +1,4 @@
-In this repository 5 MATLAB scrips, 6 Simulink models and some .mat archives are included. To execute the MATLAB
+In this repository 5 MATLAB scrips, 11 Simulink models and some .mat archives are included. To execute the MATLAB
 scripts and Simulink models, the MATLAB/Simulink software is needed. This models have been created using the 
 MATLAB/Simulink 2026 a. version, therefore, to execute the Simulink models this version is required. Moreover, 
 Simscape and Stateflow libraries are required in order to execute the models.
@@ -43,10 +43,31 @@ from the model's name because it has more than 260 characters. Size: 536 kB
 uses data arrays created with the previous model to estimate the voltages, currents and powers supplied by both systems. 
 Moreover, it computes the SoC of the battery and the temperature of both components. Size: 1.135 MB.
 
-Note 2: The .mat archives attached are used to execute some models. "Signal editor" blocks have been used, so the Simulink models
-must be saved and the folder direction in the "Signal editor" blocks must be changed before executing the models.
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod40" --> It contains the model of the battery and the fuel cell combined,
+but with the parameters required changed in order to simulate an operation with an ambient temperature of 40ºC. Size: 1.108 MB.
 
-En este repositorio existen 5 scripts de MATLAB, 6 modelos de Simulink y una serie de archivos.mat. En lo que se refiere a los scripts de MATLAB:
+"union_pila_y_bateria_simplificado7_nuevo3_simp_modSoC" --> It contains the model of the battery and the fuel cell combined,
+but with the parameters required changed in order to simulate an operation with an initial state of charge of the battery of
+98.5 %. Size: 1.094 MB.
+
+"union_pila_y_bateria_simplificado7_nuevo3_simp_modPEMFC" --> It contains the model of the battery and the fuel cell combined,
+but with the parameters required changed in order to simulate the loss of the fuel cell at the simulation second 4200. 
+Size: 1.104 MB.
+
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod_bat" --> It contains the model of the battery and the fuel cell combined,
+but with the parameters required changed in order to simulate the loss of active cells in the battery. In this model, to
+simulate the battery with 93 and 72 active cells, the number of cells in the "battery (table-based)" component must be changed. 
+Size: 1.092 MB.
+
+Note 1: The .mat archives attached are used to execute some models. "altura_vuelo_nueva_modif.mat" contains the evolution of 
+the aircraft's altitude, "densidad_vuelo_nueva_modif.mat" contains the evoluction of the density through the flight envelope,
+"potencia_motor_nueva_modif.mat" contains the power consumed by the DC-motor, "velocidad_deseada_IAS_nuevo2.mat" and 
+"velocidad_deseada_nueva_modif.mat" contain the desired speed profile to compute the desired rpms demanded to the motor, but 
+the first one is used in the "prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" model and the second one
+in the "union_pila_y_bateria_simplificado7_nuevo3_simp_mod" model, and "velocidad_vuelo_nueva_modif.mat" contains the true
+airspeed of the aircraft.
+
+En este repositorio existen 5 scripts de MATLAB, 11 modelos de Simulink y una serie de archivos.mat. En lo que se refiere a los scripts de MATLAB:
 
 "helice_final_mas_despegue_nuevo_modif" --> Contiene el dimensionado de la hélice y los parámetros del motor. Tamaño: 53 kB
 
@@ -89,15 +110,39 @@ de 260 caracteres. Tamaño: 536 kB
 hidrógeno. Emplea las matrices de datos generadas con el modelo anterior para calcular los voltajes, corrientes y potencias
 entregadas por ambos sistemas, así como el SoC de la batería y las temperaturas de ambos componentes. Tamaño: 1.135 MB
 
-Nota 2: Los archivos .mat que se adjuntan son para la ejecución de los modelos. Se han empleado bloques "signal editor" de
-Simulink, por lo que resulta necesario guardar los archivos y cambiar la dirección de la carpeta en los bloques "signal 
-editor".
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod40" --> Contiene el modelo conjunto de la batería y la pila de 
+hidrógeno, pero con los cambios en los parámetros requeridos para simular la operación a una temperatura ambiente de 40 ºC.
+Tamaño: 1.108 MB.
+
+"union_pila_y_bateria_simplificado7_nuevo3_simp_modSoC" --> Contiene el modelo conjunto de la batería y la pila de 
+hidrógeno, pero con los cambios en los parámetros requeridos para simular la operación con un estado de carga inicial de la
+batería del 98.5 %. Tamaño: 1.094 MB.
+
+"union_pila_y_bateria_simplificado7_nuevo3_simp_modPEMFC" --> Contiene el modelo conjunto de la batería y la pila de 
+hidrógeno, pero con los cambios en los parámetros requeridos para simular la pérdida de la celda de combustible en el segundo
+de simulación 4200. Tamaño: 1.104 MB.
+
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod_bat" --> Contiene el modelo conjunto de la batería y la pila de 
+hidrógeno, pero con los cambios en los parámetros requeridos para simular la pérdida de celdas activas en la batería. En este
+modelo, para simular la batería con 93 y 72 celdas activas, el número de celdas en el componente "battery (table-based)" deben 
+ser cambiadas. Tamaño: 1.092 MB.
+
+Nota 1: Los archivos .mat adjuntados son empleados para ejecutar algunos de los modelos. "altura_vuelo_nueva_modif.mat" contiene
+la evolución de la altitud de la aeronave, "densidad_vuelo_nueva_modif.mat" contiene la evolución de la densidad a lo largo del
+vuelo, "potencia_motor_nueva_modif.mat" contiene la potencia consumida por el motor DC, "velocidad_deseada_IAS_nuevo2.mat" y 
+"velocidad_deseada_nueva_modif.mat" contienen el perfil de velocidad deseada para calcular las revoluciones de giro deseadas y
+demandadas al motor de corriente continua, pero la primera es utilizada en el modelo 
+"prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" mientras que la segunda se emplea en el modelo
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" y en los modelos para el estudio de las condiciones adversas, y 
+"velocidad_vuelo_nueva_modif.mat" contiene la velocidad verdadera de la aeronave. 
 
 Run Instructions:
 The majority of scripts and models can be run by saving them in a desired directory and executing the MATLAB/Simulink software
-version R2026 a. However, in the "prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" and 
-"union_pila_y_bateria_simplificado7_nuevo3_simp_mod" models "signal editor" blocks are used. Therefore, the following steps 
-must be followed in case of executing those models:
+version R2026 a. However, in the "prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado", 
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod", "union_pila_y_bateria_simplificado7_nuevo3_simp_mod40", 
+"union_pila_y_bateria_simplificado7_nuevo3_simp_modSoC", "union_pila_y_bateria_simplificado7_nuevo3_simp_modPEMFC" and
+"union_pila_y_bateria_simplificado7_nuevo3_simp_mod_bat" models "signal editor" blocks are used. Therefore, the following steps must 
+be followed in case of executing those models:
 
 1. Save the model and the .mat archives in the desired directory.
 2. Open the model desired.
