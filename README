@@ -106,8 +106,8 @@ recognize the .mat archive and it does not let you open the "signal editor" bloc
 Simulink library to insert a different "signal editor" block. This should let you to change the directory of the .mat archive
 4. Run the model with the play button
 
-In case of any doubt, contact the authors through the following emails:
-Para cualquier duda, contactar con los autores a través de los siguientes correos electrónicos:
+In case of any problem, contact the authors through the following emails:
+Para cualquier problema, contactar con los autores a través de los siguientes correos electrónicos:
 Alejandro Fernández de Luco Villarán: alejandrofdezdeluco@gmail.com
 Pablo Venegas Bosom: pablo.venegas@cta.aero
 Adrián García Gutiérrez: a.gutierrez@unileon.es
