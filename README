@@ -102,7 +102,7 @@ parámetros presentes en el script "helice_final_mas_despegue_nuevo_modif". Tama
 "prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado" --> Contiene el modelo conjunto de la hélice y el
 motor desarrollado. También contiene el cálculo de la densidad, de la altura, de la resistencia y de la velocidad. Con este
 se generan las gráficas de potencia demandada, de altitud de vuelo, de densidad de vuelo, de velocidad de vuelo y de 
-velocidad desada que se utilizan en el código conjunto de la batería y la pila de hidrógeno. A la hora de ejecutarlo es 
+velocidad deseada que se utilizan en el código conjunto de la batería y la pila de hidrógeno. A la hora de ejecutarlo es 
 necesario cambiarle el nombre eliminando "_mejorado" del nombre original si se ejecuta en MATLAB local por disponer más
 de 260 caracteres. Tamaño: 536 kB
 
