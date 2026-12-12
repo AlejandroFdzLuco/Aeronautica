@@ -13,8 +13,8 @@ SOC_dat_25_05C = 1 - [0.00000 0.00551 0.03565 0.10278 0.15756 0.20549 0.25479 0.
 V_dat_25_05C = [4.20000 4.16348 4.11966 4.03202 3.97116 3.92734 3.87378 3.81049 3.74232 3.70581 3.66685 3.63034 3.59625 3.55487 3.51592 3.48427 3.45019 3.39419 3.33820 3.25787 3.18483 3.13858 3.07285 3.01685];
 SOC_dat_0_05C = 1 - [0.000 0.02206 0.05085 0.09742 0.16042 0.21931 0.27272 0.33845 0.40827 0.46713 0.54379 0.61768 0.68202 0.73677 0.79427 0.82030 0.84087 0.85461 0.86561 0.86841 0.87396 0.88087 0.88088 1.0];
 V_dat_0_05C = [4.08558 4.03446 3.98090 3.92247 3.85431 3.79101 3.73745 3.67416 3.62060 3.58895 3.54270 3.51835 3.47940 3.45019 3.40393 3.36985 3.32116 3.26760 3.20918 3.15075 3.08258 3.01199 2.7 2.7];
-SOC_dat_menos_25_05C = 1 - [0.00000 0.00353 0.01764 0.04056 0.07055 0.09877 0.13933 0.17989 0.22575 0.27866 0.32804 0.37566 0.42152 0.46914 0.52028 0.56614 0.60847 0.63316 0.65608 0.68607 0.68608 1.0];
-V_dat_menos_25_05C = [3.90471 3.85759 3.81361 3.77906 3.74450 3.71309 3.66597 3.61257 3.55916 3.50890 3.46806 3.42094 3.37068 3.33298 3.28901 3.24503 3.19476 3.15707 3.10681 2.99058 2.7 2.7];
+SOC_dat_menos_10_05C = 1 - [0.00000, 0.00532, 0.00638, 0.00957, 0.02553, 0.04894, 0.07872, 0.10745, 0.13511, 0.16064, 0.19468, 0.22234, 0.25213, 0.27979, 0.30957, 0.33936, 0.36915, 0.39894, 0.42553, 0.45745, 0.49362, 0.52447, 0.55532, 0.59043, 0.61809, 0.64681, 0.67340, 0.70213, 0.72660, 0.74894, 0.77021, 0.78830, 0.80106, 0.81489, 0.82128, 0.83298, 1.0];
+V_dat_menos_10_05C = [3.90471, 3.90428, 3.84412, 3.77914, 3.75508, 3.74064, 3.72380, 3.69973, 3.67567, 3.65401, 3.62513, 3.59626, 3.56497, 3.53850, 3.50722, 3.47834, 3.45187, 3.42781, 3.40856, 3.38209, 3.35802, 3.33636, 3.30989, 3.29064, 3.27139, 3.24973, 3.22326, 3.19439, 3.17032, 3.12701, 3.09091, 3.04519, 2.98021, 2.91765, 2.86230, 2.70588, 2.7];
 
 SOC = [0.0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1 0.11 0.12 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.2 0.21 0.22 0.23 0.24 0.25 0.26 0.27 0.28 0.29 0.3 0.31 0.32 0.33 0.34 0.35 0.36 0.37 0.38 0.39 0.4 0.41 0.42 0.43 0.44 0.45 0.46 0.47 0.48 0.49 0.5 0.51 0.52 0.53 0.54 0.55 0.56 0.57 0.58 0.59 0.6 0.61 0.62 0.63 0.64 0.65 0.66 0.67 0.68 0.69 0.7 0.71 0.72 0.73 0.74 0.75 0.76 0.77 0.78 0.79 0.8 0.81 0.82 0.83 0.84 0.85 0.86 0.87 0.88 0.89 0.9 0.91 0.92 0.93 0.94 0.95 0.96 0.97 0.98 0.99 1]; % State of Charge
 for indice = 3:length(SOC)
@@ -26,10 +26,9 @@ V0 = V1_25 + (0.5 * 75 * R0_25);
 
 for indice = 3:length(SOC)
     R_0(indice - 2) = (V0(indice - 2) - interp1(SOC_dat_0_05C, V_dat_0_05C, SOC(indice))) / (75 * 0.5);%R_0(indice - 2) = (V0(indice - 2) - interp1(SOC_dat_0_05C, V_dat_0_05C, SOC(indice))) / (87 * 0.5);
-    R_menos_25(indice - 2) = (V0(indice - 2) - interp1(SOC_dat_menos_25_05C, V_dat_menos_25_05C, SOC(indice))) / (75 * 0.5);%R_menos_25(indice - 2) = (V0(indice - 2) - interp1(SOC_dat_menos_25_05C, V_dat_menos_25_05C, SOC(indice))) / (87 * 0.5);
-    
+    R_menos_10(indice - 2) = (V0(indice - 2) - interp1(SOC_dat_menos_10_05C, V_dat_menos_10_05C, SOC(indice))) / (75 * 0.5);
 end
-R0 = [transpose(R_menos_25), transpose(R_0), transpose(R0_25)];
+R0 = [transpose(R_menos_10), transpose(R_0), transpose(R0_25)];
 
 V0 = [transpose(V0), transpose(V0), transpose(V0)];
 V0 = N_celdas_serie * V0;
@@ -43,7 +42,7 @@ Qeol = 0.8 * Q; % la capacidad de fin de vida de una bateria es cuando
 R1 = 1.5 * R0; % Se observa en el articulo
 R1eol = 2 * R1; % En el articulo
 
-T_bateria = [-25 0 25]; 
+T_bateria = [-10 0 25]; 
 cp_bateria = 1000; % J/(kg K) del articulo de EHU
 SOC_datos = [0, .1, .25, .5, .75, .9, 1];
 Thermal_mass = N_celdas_serie * N_celdas_paralelo * cp_bateria * 1.58;% Masa térmica equivalente J/K de la bateria de base de matlab
@@ -524,7 +523,7 @@ flujo_moles_salida_anodo = (flux_H2_in - flux_H2_react) / MH2; % mol/s de H2
 flujo_moles_vapor_max_anodo = flujo_moles_salida_anodo .* (Psat ./ (P_stack - Psat));
 flujo_agua_anodo_evaporado = flujo_moles_vapor_max_anodo * Mw; % kg/s
 agua_restante_anodo = flux_H20_in_an - flux_v_m - flujo_agua_anodo_evaporado;
-% Valores buenos (entre 0.003 y 0.0005 positivos, nunca negativos)
+% Valores buenos (entre 0.003 y 0.0005 positivos, nunca negativos de agua liquida)
 % Los valores de las presiones, humedades a la entrada, temperaturas y
 % flujos de aire son los que se han variado para lograr que estos valores
 % sean positivos. 
