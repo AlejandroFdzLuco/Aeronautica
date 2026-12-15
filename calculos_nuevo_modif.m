@@ -341,7 +341,7 @@ Peso_H2_comprimido = Peso_disponible_tanque / relacion_H2_gas_tanque;
 Peso_H2_tanque_comprimido = Peso_disponible_tanque - Peso_H2_comprimido;
 
 % Distancia del despegue y ascenso
-Distancia_despegue_ascenso_recarga = 455 + 26.905e3 * cos(atan(8.35/100));
+Distancia_despegue_ascenso = 455 + 26.905e3 * cos(atan(8.35/100));
 % El siguiente consumo seria considerando el arranque, el despegue y el
 % ascenso
 Consumo_H2_inicio_T = 0.88385; %2.8969 este es con la recarga
@@ -380,11 +380,11 @@ energia_especifica_pila_comp = eficiencia_real(3) * LHV_H2;
 L_D_max = 1 / (2 * sqrt(cd0_crucero * K_crucero));
 Energia_inicio_fase_liq = (Peso_H2_liquido - Consumo_H2_inicio_T) * energia_especifica_pila_liq;
 Energia_inicio_fase_comp = (Peso_H2_comprimido - Consumo_H2_inicio_T) * energia_especifica_pila_comp;
-alcance_liq_motor = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_liq / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_liquido))) + Distancia_despegue_ascenso_recarga;
-alcance_comp_motor = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_comp / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_comprimido))) + Distancia_despegue_ascenso_recarga;
+alcance_liq_motor = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_liq / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_liquido))) + Distancia_despegue_ascenso;
+alcance_comp_motor = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_comp / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_comprimido))) + Distancia_despegue_ascenso;
 
-alcance_liq_motor_reserva = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_liq / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_liquido_disponible))) + Distancia_despegue_ascenso_recarga;
-alcance_comp_motor_reserva = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_liq / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_comprimido_disponible))) + Distancia_despegue_ascenso_recarga;
+alcance_liq_motor_reserva = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_liq / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_liquido_disponible))) + Distancia_despegue_ascenso;
+alcance_comp_motor_reserva = eficiencia_propulsiva * eficiencia_electrica * 0.86 * (energia_especifica_pila_liq / g) * L_D_max * log((1500 - Consumo_H2_inicio_T) / ((1500 - Peso_H2_comprimido_disponible))) + Distancia_despegue_ascenso;
 
 % Sumando el planeo que podría realizar el motoplaneador con helice en 
 % bandera
@@ -398,7 +398,7 @@ R_planeo = h * L_D_planeo;
 
 % Sumando remanente de la bateria en caso de estar en condiciones nominales
 % por estar sobredimensionada
-alcance_bat = eficiencia_propulsiva * eficiencia_electrica * L_D_max * ((Q_bateria * (N_celdas_serie * Vnomcelda_trascaida) - Energia_bat_recalc) * 3600 / (W));
+alcance_bat = eficiencia_propulsiva * eficiencia_electrica * L_D_max * ((N_celdas_paralelo * 75 * (N_celdas_serie * Vnomcelda_trascaida) - Energia_bat_recalc) * 3600 / (W));
 
 alcance_total_liq = (alcance_liq_motor + R_planeo + alcance_bat) / 1000; % km
 alcance_total_comp = (alcance_comp_motor + R_planeo + alcance_bat) / 1000; % km
