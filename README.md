@@ -58,7 +58,7 @@ For the battery-loss model, set the active-cell count in the **Battery (Table-ba
 1. Install MATLAB R2026a with Simscape and Stateflow.
 2. Clone or download this repository.
 3. Open MATLAB and set the repository directory as the current MATLAB folder.
-4. Run the initialization and sizing script you need:
+4. Run the initialization and sizing script you need (when needed if changes are made), e.g.:
 
 ```matlab
 run("parametros_init_simulacion_v5_nuevo_modif.m")
@@ -70,11 +70,10 @@ Keep the MATLAB scripts, `.slx` models, and `.mat` files in the same directory u
 
 ## Recommended Execution Workflow
 
-1. Run `helice_final_mas_despegue_nuevo_modif.m` for propeller and motor parameters.
-2. Run `curvas_fuel_cell_nuevo.m` and `calculos_nuevo_modif.m` for fuel-cell and battery sizing.
-3. Run `parametros_init_simulacion_v5_nuevo_modif.m` to initialize simulation parameters.
-4. Run `prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado.slx` to generate the flight-profile results.
-5. Run `union_pila_y_bateria_simplificado7_nuevo3_simp_mod.slx` or one of its configuration variants.
+The Simulink files include a pre-execution of the matlab scripts required, therefore, the direct execution of the desired Simulink file is allowed:
+
+1. Run `prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado.slx` to generate the flight-profile results.
+2. Run `union_pila_y_bateria_simplificado7_nuevo3_simp_mod.slx` or one of its configuration variants.
 
 The combined models use flight data supplied through `Signal Editor` blocks.
 
@@ -97,13 +96,22 @@ The full filename of `prueba_helice_motor_juntos_simplificado_curvas_copia_new_m
 
 After renaming or moving a model, verify that all referenced `.mat` files and MATLAB initialization scripts use valid paths.
 
+### Simulink model requires pre-execution of `.mat` files
+
+If a Simulink model does not execute directly when the run button is pressed and the troubleshooting actions described before have been applied, the following execution workflow shall be followed:
+
+1. Run `helice_final_mas_despegue_nuevo_modif.m` for propeller and motor parameters.
+2. Run `calculos_nuevo_modif.m` for battery sizing.
+3. Run `parametros_init_simulacion_v5_nuevo_modif.m` to initialize simulation parameters.
+4. Run `fuel_cell_simulink_prueba_nuevo_modif.m` to initialize fuel-cell and thermal-control simulation parameters.
+5. Run `prueba_helice_motor_juntos_simplificado_curvas_copia_new_mod_mejorado.slx` to generate the flight-profile results.
+6. Run `union_pila_y_bateria_simplificado7_nuevo3_simp_mod.slx` or one of its configuration variants.
+
+The combined models use flight data supplied through `Signal Editor` blocks.
+
 ## Authors
 
 - Alejandro Fernández de Luco Villarán — alejandrofdezdeluco@gmail.com
 - Pablo Venegas Bosom — pablo.venegas@cta.aero
 - Adrián García Gutiérrez — a.gutierrez@unileon.es
 - Gaizka Ansorena Pinedo — gaizka.ansorena@cta.aero
-
-## Spanish Summary / Resumen
-
-Este repositorio contiene cinco scripts de MATLAB y once modelos de Simulink para el dimensionado y la simulación de un sistema de propulsión híbrido compuesto por una pila de hidrógeno, una batería, un motor de corriente continua y una hélice.
